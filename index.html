@@ -34,7 +34,7 @@
         <header class="header">
             <h1>Local MCP</h1>
             <p>Model Context Protocol (MCP) Connection Flow Diagrams</p>
-            <p>Understanding communication patterns and external resource access for local MCP servers</p>
+            <p>Understanding communication patterns, trust boundaries and external resource access for local MCP servers</p>
         </header>
 
         <nav class="navigation-section" id="top" aria-label="Main navigation">
@@ -43,6 +43,13 @@
                 <p>Jump to any section below</p>
             </div>
             <div class="nav-links">
+                <a href="#security-boundaries" class="nav-link" aria-describedby="security-boundaries-desc">
+                    <span class="nav-icon" aria-hidden="true">🛡️</span>
+                    <span class="nav-text">
+                        <strong>Security and Trust Boundaries</strong>
+                        <small id="security-boundaries-desc">Transport, annotation trust and operation authorization</small>
+                    </span>
+                </a>
                 <a href="#stdio-basic" class="nav-link" aria-describedby="stdio-basic-desc">
                     <span class="nav-icon" aria-hidden="true">🔗</span>
                     <span class="nav-text">
@@ -54,27 +61,69 @@
                     <span class="nav-icon" aria-hidden="true">🔒</span>
                     <span class="nav-text">
                         <strong>MCP Stdio with Endpoint Security</strong>
-                        <small id="stdio-security-desc">Security considerations enhanced EDR</small>
+                        <small id="stdio-security-desc">Endpoint controls and external API authorization</small>
                     </span>
                 </a>
                 <a href="#external-discoverable" class="nav-link" aria-describedby="external-discoverable-desc">
                     <span class="nav-icon" aria-hidden="true">🌐</span>
                     <span class="nav-text">
                         <strong>Docker MCP - Discoverable</strong>
-                        <small id="external-discoverable-desc">Network discoverable docker MCP server</small>
+                        <small id="external-discoverable-desc">Network-reachable Docker MCP server with optional discovery</small>
                     </span>
                 </a>
                 <a href="#external-non-discoverable" class="nav-link" aria-describedby="external-non-discoverable-desc">
                     <span class="nav-icon" aria-hidden="true">🔐</span>
                     <span class="nav-text">
                         <strong>Docker MCP - Non-Discoverable</strong>
-                        <small id="external-non-discoverable-desc">Disabled inbound access from the network</small>
+                        <small id="external-non-discoverable-desc">No automatic discovery; network policy determines reachability</small>
                     </span>
                 </a>
             </div>
         </nav>
 
         <main id="main-content">
+            <section class="diagram-section" id="security-boundaries" aria-labelledby="security-boundaries-title">
+                <header class="section-header">
+                    <h2 id="security-boundaries-title">Security and Trust Boundaries</h2>
+                    <p>These diagrams illustrate connectivity patterns, not a ranking of security. The same trust and authorization principles apply to local and remote MCP servers.</p>
+                </header>
+                <article class="diagram-content">
+                    <div class="description">
+                        <div class="key-points">
+                            <div class="key-point">
+                                <h3>Transport Isolation</h3>
+                                <p>Stdio carries MCP messages over a client-launched subprocess's standard streams without an MCP network listener. It does not sandbox the server, limit its file or credential access, or block outbound connections.</p>
+                            </div>
+                            <div class="key-point">
+                                <h3>Annotation Trust</h3>
+                                <p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#tool">Tools specification</a> requires clients (MUST) to treat annotations from untrusted servers as untrusted. A local process, container or authenticated connection is not by itself a basis for trust.</p>
+                            </div>
+                            <div class="key-point">
+                                <h3>Operation Authorization</h3>
+                                <p>Evaluate the actual action, arguments, resource and intended effect against user consent and applicable permissions. Even trusted annotations are not permission to execute, and read-only tools can disclose sensitive data.</p>
+                            </div>
+                        </div>
+
+                        <h3>Specification Requirements and Recommendations (2026-07-28)</h3>
+                        <p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations">ToolAnnotations schema</a> defines optional hints, not guarantees. Defaults are <code>readOnlyHint: false</code>, <code>destructiveHint: true</code>, <code>idempotentHint: false</code> and <code>openWorldHint: true</code>. The destructive and idempotent hints apply only when the read-only hint is false. Missing annotations do not establish safe behaviour.</p>
+                        <p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28#security-and-trust-safety">security principles</a> describe explicit consent to tool use and data access. The <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations">Tools security considerations</a> require server access controls (MUST) and recommend client confirmation for sensitive operations (SHOULD), without mandating a particular approval interface.</p>
+                        <p><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#protocol-requirements">MCP transport authorization</a> is OPTIONAL. If supported, HTTP implementations SHOULD follow the specified authorization flow; stdio implementations SHOULD use environment-provided credentials instead. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security-endpoint">Streamable HTTP endpoint security</a> requires Origin validation (MUST) and recommends local loopback binding and authentication (SHOULD). These transport controls do not authorize every tool operation.</p>
+
+                        <h3>Optional Client Policy: Conservative Tool Selection</h3>
+                        <p>The <a href="https://github.com/modelcontextprotocol/modelcontextprotocol/issues/3492#issuecomment-8077998709">25 December 2026 maintainer clarification (issue #3492)</a> confirms the annotation trust rule and leaves tool selection to clients. The following are recommended client policy choices, not additional MCP requirements:</p>
+                        <ul>
+                            <li>Establish trust independently of server self-reported hints, such as through administrator configuration, verified installation provenance and server review. Treat unknown trust as untrusted.</li>
+                            <li>For read-only requests, restrict the eligible set to independently established read-only operations authorized for the request. Treat unknown behaviour as potentially state-changing or destructive; untrusted <code>readOnlyHint: true</code> or <code>destructiveHint: false</code> cannot expand the eligible set or bypass review.</li>
+                            <li>Apply the policy to tool subsets and forced tool selection alike. If no eligible tool is available, do not force a call; ask for clarification or answer without tools.</li>
+                            <li>Check consent and authorization at invocation, including after unforced selection. Use independently enforced permissions, scoped credentials, runtime restrictions and audit controls as appropriate.</li>
+                        </ul>
+                    </div>
+                    <div class="back-to-top">
+                        <a href="#top" aria-label="Back to navigation section">Back to Navigation</a>
+                    </div>
+                </article>
+            </section>
+
             <section class="diagram-section" id="stdio-basic" aria-labelledby="stdio-basic-title">
                 <header class="section-header">
                     <h2 id="stdio-basic-title">MCP Stdio External Resources only</h2>
@@ -88,20 +137,20 @@
                     </figure>
                     <div class="description">
                         <h3>Overview</h3>
-                        <p>This diagram illustrates the basic stdio-based communication pattern between an AI agent and MCP servers, showing how local MCP servers can access external resources while maintaining process isolation.</p>
+                        <p>This diagram illustrates a local stdio MCP channel alongside separate access to external resources. The local channel reduces network exposure but does not establish a security boundary around the subprocess.</p>
                         
                         <div class="key-points">
                             <div class="key-point">
                                 <h4>Local Communication</h4>
-                                <p>AI agent communicates with MCP servers via stdio (stdin/stdout) for maximum security and process isolation.</p>
+                                <p>The MCP client communicates with its server subprocess via stdin and stdout; no MCP network listener is required for this channel.</p>
                             </div>
                             <div class="key-point">
                                 <h4>External Access</h4>
-                                <p>MCP servers can make API calls to external services while the stdio transport remains local-only.</p>
+                                <p>MCP servers can make external API calls independently of the stdio channel, subject to runtime and outbound network permissions.</p>
                             </div>
                             <div class="key-point">
                                 <h4>Security Model</h4>
-                                <p>No network ports or sockets involved - pure process-to-process communication for enhanced security.</p>
+                                <p>Stdio does not prevent other network connections, restrict filesystem access or establish server trust. Apply runtime isolation and operation authorization separately.</p>
                             </div>
                         </div>
                     </div>
@@ -132,12 +181,12 @@
                                 <p>Tuned Endpoint Detection and Response (EDR) rules for enhanced visibility and control of MCP server processes.</p>
                             </div>
                             <div class="key-point">
-                                <h4>Secure Communication</h4>
-                                <p>Maintains the security benefits of stdio while ensuring necessary security for external interactions.</p>
+                                <h4>Runtime Isolation</h4>
+                                <p>Apply least-privilege process identities, filesystem restrictions and outbound network controls as appropriate; these are independent of stdio and EDR.</p>
                             </div>
                             <div class="key-point">
                                 <h4>Best Practices</h4>
-                                <p>Require additional measures for MCP server external resource access including authentication and Advanced API Security for external API access.</p>
+                                <p>Authenticate to downstream APIs using scoped credentials, enforce resource permissions and authorize individual operations. Monitoring and authentication alone are not authorization.</p>
                             </div>
                         </div>
                     </div>
@@ -150,7 +199,7 @@
             <section class="diagram-section" id="external-discoverable" aria-labelledby="external-discoverable-title">
                 <header class="section-header">
                     <h2 id="external-discoverable-title">Discoverable MCP with External Resources</h2>
-                    <p>Network-discoverable docker-based MCP servers with http transport and external resource access. The MCP servers can receive requests over the network from external AI agents.</p>
+                    <p>Docker-based MCP servers with a reachable Streamable HTTP endpoint and external resource access. Optional discovery helps remote AI agents locate the endpoint; access is separately controlled.</p>
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
@@ -160,20 +209,20 @@
                     </figure>
                     <div class="description">
                         <h3>Network-Based Discovery</h3>
-                        <p>This diagram shows how MCP servers can be discoverable over the network, enabling external access and resource discovery.</p>
+                        <p>This diagram shows a network-reachable MCP endpoint and optional discovery. Reachability and discovery do not imply trust or permission to use tools or resources.</p>
                         
                         <div class="key-points">
                             <div class="key-point">
                                 <h4>Network Discovery</h4>
-                                <p>MCP servers can be discovered and accessed over network protocols.</p>
+                                <p>Deployment-specific discovery can advertise an endpoint; endpoint reachability depends on network and ingress configuration.</p>
                             </div>
                             <div class="key-point">
                                 <h4>External Access</h4>
-                                <p>Enables external AI agents to discover and connect to MCP servers.</p>
+                                <p>Remote agents connect through the HTTP endpoint; use applicable authentication, authorization, TLS and ingress controls.</p>
                             </div>
                             <div class="key-point">
                                 <h4>Resource Sharing</h4>
-                                <p>Facilitates sharing of MCP resources across different systems and networks.</p>
+                                <p>Resource sharing is subject to user consent, resource permissions and operation authorization.</p>
                             </div>
                         </div>
                     </div>
@@ -186,7 +235,7 @@
             <section class="diagram-section" id="external-non-discoverable" aria-labelledby="external-non-discoverable-title">
                 <header class="section-header">
                     <h2 id="external-non-discoverable-title">Docker MCP - Non-Discoverable</h2>
-                    <p>Docker-based MCP servers with access to external resources but not discoverable by remote AI agents.</p>
+                    <p>Docker-based MCP servers with external resource access but no automatic network discovery. Whether remote agents can reach an endpoint depends on ingress configuration.</p>
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
@@ -195,21 +244,21 @@
                         </object>
                     </figure>
                     <div class="description">
-                        <h3>Restricted Network Access</h3>
-                        <p>This diagram illustrates MCP servers that have access to remote resources over the network but not automatically discoverable for external AI agents, providing restricted access patterns.</p>
+                        <h3>Discovery and Network Access</h3>
+                        <p>This diagram illustrates outbound access without automatic endpoint discovery. Non-discoverability alone does not prevent inbound connections; enforce the intended restriction through network policy.</p>
                         
                         <div class="key-points">
                             <div class="key-point">
                                 <h4>Controlled Access</h4>
-                                <p>MCP servers are accessible but not automatically discoverable on the network.</p>
+                                <p>An endpoint can remain reachable even when it is not advertised. Bind and restrict ingress explicitly; outbound access is a separate decision.</p>
                             </div>
                             <div class="key-point">
                                 <h4>Manual Configuration</h4>
-                                <p>Requires explicit configuration and connection setup for external access.</p>
+                                <p>Authorized clients may need an explicitly configured endpoint where ingress is permitted; knowing the address does not grant access.</p>
                             </div>
                             <div class="key-point">
-                                <h4>Security Balance</h4>
-                                <p>Provides network access while maintaining control over who can discover and connect.</p>
+                                <h4>Independent Access Controls</h4>
+                                <p>Docker and disabled discovery do not guarantee isolation. Enforce network restrictions, server trust policy and operation authorization independently.</p>
                             </div>
                         </div>
                     </div>
@@ -222,7 +271,7 @@
 
         <footer class="footer">
             <p>MCP (Model Context Protocol) Connection Flow Diagrams</p>
-            <p>Understanding the different communication patterns and security models for local MCP implementations</p>
+            <p>Understanding communication patterns and independent security controls for local MCP implementations</p>
         </footer>
     </div>
 
