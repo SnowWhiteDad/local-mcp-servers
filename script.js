@@ -1,108 +1,49 @@
-// Navigation functionality with animations
 document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('.nav-link');
     const diagramSections = document.querySelectorAll('.diagram-section');
-    const backToTopLinks = document.querySelectorAll('.back-to-top a');
+    const navigation = document.getElementById('top');
+    const main = document.getElementById('main-content');
+    const header = document.querySelector('.header');
 
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animated');
-            }
-        });
-    }, observerOptions);
-
-    // Observe all elements with animate-on-scroll class
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
-    });
-
-    // Function to show a specific section with animation
-    function showSection(sectionId) {
-        // Hide all sections with fade out
-        diagramSections.forEach(section => {
-            if (section.classList.contains('active')) {
-                section.style.opacity = '0';
-                setTimeout(() => {
-                    section.classList.remove('active');
-                }, 300);
-            }
-        });
-
-        // Show the selected section with fade in
-        setTimeout(() => {
-            const targetSection = document.getElementById(sectionId);
-            if (targetSection) {
-                targetSection.classList.add('active');
-                targetSection.style.opacity = '0';
-                // Trigger reflow
-                targetSection.offsetHeight;
-                targetSection.style.opacity = '1';
-            }
-        }, 350);
-
-        // Scroll to top smoothly
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+    // The fixed header can wrap when the viewport or text size changes.
+    function measureHeader() {
+        document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    }
+    measureHeader();
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(measureHeader).observe(header);
     }
 
-    // Add click event listeners to navigation links with animation
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
+    // Let ordinary links create history entries and preserve modified clicks.
+    function syncSection(moveFocus) {
+        const target = document.getElementById(location.hash.slice(1));
+        const current = target === main ? diagramSections[0] : target?.closest('.diagram-section');
 
-            // Add active state animation
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = '';
-            }, 150);
-
-            const targetId = this.getAttribute('href').substring(1);
-            showSection(targetId);
+        diagramSections.forEach(section => {
+            section.hidden = section !== current;
         });
-    });
-
-    // Add click event listeners to back to top links
-    backToTopLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-
-            // Hide all sections with fade out
-            diagramSections.forEach(section => {
-                if (section.classList.contains('active')) {
-                    section.style.opacity = '0';
-                    setTimeout(() => {
-                        section.classList.remove('active');
-                    }, 300);
-                }
-            });
-
-            // Scroll to top
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+        navLinks.forEach(link => {
+            if (current && link.hash === '#' + current.id) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
         });
-    });
 
-    // Show navigation by default (no sections active)
-    diagramSections.forEach(section => {
-        section.classList.remove('active');
-    });
+        if (moveFocus) {
+            const destination = target === main ? main : current || navigation;
+            destination.focus({ preventScroll: true });
+            destination.scrollIntoView();
+        }
+    }
+
+    window.addEventListener('hashchange', () => syncSection(true));
+    syncSection(Boolean(location.hash));
 
     // Add parallax effect to header on scroll
     let lastScrollTop = 0;
     window.addEventListener('scroll', function() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const header = document.querySelector('.header');
 
         if (scrollTop > lastScrollTop && scrollTop > 100) {
             // Scrolling down - add subtle shadow
@@ -114,38 +55,4 @@ document.addEventListener('DOMContentLoaded', function() {
 
         lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
     }, false);
-
-    // Add smooth reveal animation for key points when section becomes active
-    const revealKeyPoints = function(section) {
-        const keyPoints = section.querySelectorAll('.key-point');
-        keyPoints.forEach((point, index) => {
-            setTimeout(() => {
-                point.style.opacity = '0';
-                point.style.transform = 'translateY(20px)';
-                setTimeout(() => {
-                    point.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                    point.style.opacity = '1';
-                    point.style.transform = 'translateY(0)';
-                }, 50);
-            }, index * 100);
-        });
-    };
-
-    // Observe section visibility for key point animations
-    const sectionObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && entry.target.classList.contains('active')) {
-                revealKeyPoints(entry.target);
-            }
-        });
-    }, { threshold: 0.3 });
-
-    diagramSections.forEach(section => {
-        sectionObserver.observe(section);
-    });
-
-    // Add loading animation complete event
-    window.addEventListener('load', function() {
-        document.body.classList.add('loaded');
-    });
 });

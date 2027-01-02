@@ -37,7 +37,7 @@
             <p>Understanding communication patterns, trust boundaries and external resource access for local MCP servers</p>
         </header>
 
-        <nav class="navigation-section" id="top" aria-label="Main navigation">
+        <nav class="navigation-section" id="top" tabindex="-1" aria-label="Main navigation">
             <div class="nav-header">
                 <h2>Quick Navigation</h2>
                 <p>Jump to any section below</p>
@@ -81,8 +81,8 @@
             </div>
         </nav>
 
-        <main id="main-content">
-            <section class="diagram-section" id="security-boundaries" aria-labelledby="security-boundaries-title">
+        <main id="main-content" tabindex="-1">
+            <section class="diagram-section" tabindex="-1" id="security-boundaries" aria-labelledby="security-boundaries-title">
                 <header class="section-header">
                     <h2 id="security-boundaries-title">Security and Trust Boundaries</h2>
                     <p>These diagrams illustrate connectivity patterns, not a ranking of security. The same trust and authorization principles apply to local and remote MCP servers.</p>
@@ -124,14 +124,14 @@
                 </article>
             </section>
 
-            <section class="diagram-section" id="stdio-basic" aria-labelledby="stdio-basic-title">
+            <section class="diagram-section" tabindex="-1" id="stdio-basic" aria-labelledby="stdio-basic-title">
                 <header class="section-header">
                     <h2 id="stdio-basic-title">MCP Stdio External Resources only</h2>
                     <p>Basic stdio communication flow with external resource access for the MCP server processes.</p>
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="mcp-stdio-external-resource.svg" type="image/svg+xml" aria-label="MCP Stdio External Resources flow diagram">
+                        <object data="mcp-stdio-external-resource.svg" style="width: 100%; aspect-ratio: auto 1080 / 698" type="image/svg+xml" aria-label="MCP Stdio External Resources flow diagram">
                             <img src="mcp-stdio-external-resource.svg" alt="MCP Stdio External Resources only Diagram showing basic stdio communication flow between AI agent and MCP servers with external resource access" width="800" height="600" loading="lazy">
                         </object>
                     </figure>
@@ -160,14 +160,14 @@
                 </article>
             </section>
 
-            <section class="diagram-section" id="stdio-security" aria-labelledby="stdio-security-title">
+            <section class="diagram-section" tabindex="-1" id="stdio-security" aria-labelledby="stdio-security-title">
                 <header class="section-header">
                     <h2 id="stdio-security-title">MCP Stdio - Internal and External Resources</h2>
                     <p>Endpoint security considerations for stdio-based MCP communication and local MCP server access and processes.</p>
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="mcp-stdio-external-resource-withsec.svg" type="image/svg+xml" aria-label="MCP Stdio with security considerations flow diagram">
+                        <object data="mcp-stdio-external-resource-withsec.svg" style="width: 100%; aspect-ratio: auto 1080 / 698" type="image/svg+xml" aria-label="MCP Stdio with security considerations flow diagram">
                             <img src="mcp-stdio-external-resource-withsec.svg" alt="Internal and External Resources Diagram showing security-focused stdio communication with enhanced EDR monitoring" width="800" height="600" loading="lazy">
                         </object>
                     </figure>
@@ -196,14 +196,14 @@
                 </article>
             </section>
 
-            <section class="diagram-section" id="external-discoverable" aria-labelledby="external-discoverable-title">
+            <section class="diagram-section" tabindex="-1" id="external-discoverable" aria-labelledby="external-discoverable-title">
                 <header class="section-header">
                     <h2 id="external-discoverable-title">Discoverable MCP with External Resources</h2>
                     <p>Docker-based MCP servers with a reachable Streamable HTTP endpoint and external resource access. Optional discovery helps remote AI agents locate the endpoint; access is separately controlled.</p>
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="MCP-External-resource-discoverable.svg" type="image/svg+xml" aria-label="Discoverable MCP external resources flow diagram">
+                        <object data="MCP-External-resource-discoverable.svg" style="width: 100%; aspect-ratio: auto 1080 / 728" type="image/svg+xml" aria-label="Discoverable MCP external resources flow diagram">
                             <img src="MCP-External-resource-discoverable.svg" alt="MCP External Resource Discoverable Diagram showing network-discoverable docker MCP servers with external resource access" width="800" height="600" loading="lazy">
                         </object>
                     </figure>
@@ -232,14 +232,14 @@
                 </article>
             </section>
 
-            <section class="diagram-section" id="external-non-discoverable" aria-labelledby="external-non-discoverable-title">
+            <section class="diagram-section" tabindex="-1" id="external-non-discoverable" aria-labelledby="external-non-discoverable-title">
                 <header class="section-header">
                     <h2 id="external-non-discoverable-title">Docker MCP - Non-Discoverable</h2>
                     <p>Docker-based MCP servers with external resource access but no automatic network discovery. Whether remote agents can reach an endpoint depends on ingress configuration.</p>
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="MCP-External-resource-non-discoverable.svg" type="image/svg+xml" aria-label="Non-discoverable MCP external resources flow diagram">
+                        <object data="MCP-External-resource-non-discoverable.svg" style="width: 100%; aspect-ratio: auto 1080 / 728" type="image/svg+xml" aria-label="Non-discoverable MCP external resources flow diagram">
                             <img src="MCP-External-resource-non-discoverable.svg" alt="MCP External Resource Non-Discoverable Diagram showing docker MCP servers with external resources but restricted network access" width="800" height="600" loading="lazy">
                         </object>
                     </figure>

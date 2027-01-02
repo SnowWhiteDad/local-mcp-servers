@@ -74,6 +74,11 @@
     box-sizing: border-box;
 }
 
+html {
+    --header-height: 145px;
+    scroll-padding-top: calc(var(--header-height) + 12px);
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
@@ -81,7 +86,7 @@ body {
     background: linear-gradient(135deg, var(--pwc-primary-blue) 0%, var(--pwc-dark-blue) 100%);
     min-height: 100vh;
     margin: 0;
-    padding-top: 80px; /* Space for fixed header */
+    padding-top: var(--header-height); /* Space for fixed header */
 }
 
 .container {
@@ -200,7 +205,6 @@ body {
 
 /* Diagram Sections */
 .diagram-section {
-    display: none;
     background: var(--pwc-white);
     margin-bottom: 30px;
     border-radius: 8px;
@@ -210,8 +214,10 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.diagram-section.active {
-    display: block;
+:focus-visible {
+    outline: 3px solid var(--pwc-dark-blue);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--pwc-white);
 }
 
 .diagram-section:hover {
@@ -359,8 +365,8 @@ body {
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-    body {
-        padding-top: 70px;
+    html {
+        --header-height: 130px;
     }
 
     .header {
@@ -448,8 +454,8 @@ body {
 }
 
 @media (max-width: 480px) {
-    body {
-        padding-top: 60px;
+    html {
+        --header-height: 135px;
     }
 
     .header {
@@ -570,14 +576,9 @@ body {
     }
 }
 
-/* Animation Classes */
-.animate-on-scroll {
-    opacity: 0;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.animate-on-scroll.animated {
-    opacity: 1;
+/* Keep fragment positions stable while the destination fades in. */
+.diagram-section:target, .navigation-section:target {
+    animation-name: fadeIn;
 }
 
 /* Header Animation */
@@ -600,7 +601,7 @@ body {
 .nav-link:nth-child(4) { animation-delay: 0.4s; }
 
 /* Section Animations */
-.diagram-section.active {
+.diagram-section {
     animation: fadeInUp 0.6s ease-out;
 }
 
@@ -641,4 +642,16 @@ body {
 /* Smooth transitions for all interactive elements */
 * {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .nav-link:hover, .diagram-section:hover, .back-to-top a:hover {
+        transform: none;
+    }
 }
