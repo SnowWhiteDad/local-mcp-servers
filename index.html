@@ -43,35 +43,35 @@
                 <p>Jump to any section below</p>
             </div>
             <div class="nav-links">
-                <a href="#security-boundaries" class="nav-link" aria-describedby="security-boundaries-desc">
+                <a href="#security-boundaries" class="nav-link">
                     <span class="nav-icon" aria-hidden="true">🛡️</span>
                     <span class="nav-text">
                         <strong>Security and Trust Boundaries</strong>
                         <small id="security-boundaries-desc">Transport, annotation trust and operation authorization</small>
                     </span>
                 </a>
-                <a href="#stdio-basic" class="nav-link" aria-describedby="stdio-basic-desc">
+                <a href="#stdio-basic" class="nav-link">
                     <span class="nav-icon" aria-hidden="true">🔗</span>
                     <span class="nav-text">
                         <strong>MCP Stdio External Resources only</strong>
                         <small id="stdio-basic-desc">Basic stdio communication flow with external resource access</small>
                     </span>
                 </a>
-                <a href="#stdio-security" class="nav-link" aria-describedby="stdio-security-desc">
+                <a href="#stdio-security" class="nav-link">
                     <span class="nav-icon" aria-hidden="true">🔒</span>
                     <span class="nav-text">
                         <strong>MCP Stdio with Endpoint Security</strong>
                         <small id="stdio-security-desc">Endpoint controls and external API authorization</small>
                     </span>
                 </a>
-                <a href="#external-discoverable" class="nav-link" aria-describedby="external-discoverable-desc">
+                <a href="#external-discoverable" class="nav-link">
                     <span class="nav-icon" aria-hidden="true">🌐</span>
                     <span class="nav-text">
                         <strong>Docker MCP - Discoverable</strong>
                         <small id="external-discoverable-desc">Network-reachable Docker MCP server with optional discovery</small>
                     </span>
                 </a>
-                <a href="#external-non-discoverable" class="nav-link" aria-describedby="external-non-discoverable-desc">
+                <a href="#external-non-discoverable" class="nav-link">
                     <span class="nav-icon" aria-hidden="true">🔐</span>
                     <span class="nav-text">
                         <strong>Docker MCP - Non-Discoverable</strong>
@@ -131,9 +131,19 @@
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="mcp-stdio-external-resource.svg" style="width: 100%; aspect-ratio: auto 1080 / 698" type="image/svg+xml" aria-label="MCP Stdio External Resources flow diagram">
-                            <img src="mcp-stdio-external-resource.svg" alt="MCP Stdio External Resources only Diagram showing basic stdio communication flow between AI agent and MCP servers with external resource access" width="800" height="600" loading="lazy">
-                        </object>
+                        <input class="fit" type="checkbox" id="fit-mcp-stdio-external-resource">
+                        <label for="fit-mcp-stdio-external-resource">Fit diagram to screen</label>
+                        <p class="pan-hint">Swipe or use the arrow keys to scroll horizontally.</p>
+                        <div class="diagram-view" tabindex="0" role="region" aria-label="Local stdio and external API access">
+                            <img src="mcp-stdio-external-resource.svg" width="1080" height="698" alt="Local stdio and external API access">
+                        </div>
+                        <figcaption>
+                            <details>
+                                <summary>Diagram description</summary>
+                                <p>A local MCP client starts server subprocesses and exchanges messages on stdin and stdout. The remote agent has no direct stdio path. No MCP listener is required. Runtime permissions govern filesystem and outbound access. The servers can call the Wiz, SharePoint and GitHub APIs. Establish server trust independently. Treat annotations from untrusted servers as untrusted. Check consent and authorize the action, arguments and target.</p>
+                            </details>
+                            <a href="mcp-stdio-external-resource.svg">Open full SVG<span class="visually-hidden"> for Local stdio and external API access</span></a>
+                        </figcaption>
                     </figure>
                     <div class="description">
                         <h3>Overview</h3>
@@ -167,9 +177,19 @@
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="mcp-stdio-external-resource-withsec.svg" style="width: 100%; aspect-ratio: auto 1080 / 698" type="image/svg+xml" aria-label="MCP Stdio with security considerations flow diagram">
-                            <img src="mcp-stdio-external-resource-withsec.svg" alt="Internal and External Resources Diagram showing security-focused stdio communication with enhanced EDR monitoring" width="800" height="600" loading="lazy">
-                        </object>
+                        <input class="fit" type="checkbox" id="fit-mcp-stdio-external-resource-withsec">
+                        <label for="fit-mcp-stdio-external-resource-withsec">Fit diagram to screen</label>
+                        <p class="pan-hint">Swipe or use the arrow keys to scroll horizontally.</p>
+                        <div class="diagram-view" tabindex="0" role="region" aria-label="Local stdio with endpoint controls">
+                            <img src="mcp-stdio-external-resource-withsec.svg" width="1080" height="698" alt="Local stdio with endpoint controls">
+                        </div>
+                        <figcaption>
+                            <details>
+                                <summary>Diagram description</summary>
+                                <p>A local MCP client starts server subprocesses and exchanges messages on stdin and stdout. The remote agent has no direct stdio path. No MCP listener is required. Runtime permissions govern filesystem and outbound access. Playwright runs locally. Wiz, Azure DevOps and GitHub use external APIs. EDR monitors processes. Apply least privilege and scoped credentials separately. Establish server trust independently. Treat annotations from untrusted servers as untrusted. Check consent and authorize the action, arguments and target.</p>
+                            </details>
+                            <a href="mcp-stdio-external-resource-withsec.svg">Open full SVG<span class="visually-hidden"> for Local stdio with endpoint controls</span></a>
+                        </figcaption>
                     </figure>
                     <div class="description">
                         <h3>Security-Focused Architecture</h3>
@@ -203,9 +223,19 @@
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="MCP-External-resource-discoverable.svg" style="width: 100%; aspect-ratio: auto 1080 / 728" type="image/svg+xml" aria-label="Discoverable MCP external resources flow diagram">
-                            <img src="MCP-External-resource-discoverable.svg" alt="MCP External Resource Discoverable Diagram showing network-discoverable docker MCP servers with external resource access" width="800" height="600" loading="lazy">
-                        </object>
+                        <input class="fit" type="checkbox" id="fit-MCP-External-resource-discoverable">
+                        <label for="fit-MCP-External-resource-discoverable">Fit diagram to screen</label>
+                        <p class="pan-hint">Swipe or use the arrow keys to scroll horizontally.</p>
+                        <div class="diagram-view" tabindex="0" role="region" aria-label="Docker MCP with optional discovery">
+                            <img src="MCP-External-resource-discoverable.svg" width="1080" height="728" alt="Docker MCP with optional discovery">
+                        </div>
+                        <figcaption>
+                            <details>
+                                <summary>Diagram description</summary>
+                                <p>A local client and a remote agent use Streamable HTTP to reach three Docker servers on ports 3001 to 3003. An optional deployment service can advertise the endpoint. Binding, routing, port publication and ingress policy determine reachability. Docker alone does not isolate the servers. Authorize endpoint access and each operation separately. Servers can call Wiz, SharePoint and GitHub under separate outbound policy. Establish server trust independently. Treat annotations from untrusted servers as untrusted. Check consent and authorize the action, arguments and target.</p>
+                            </details>
+                            <a href="MCP-External-resource-discoverable.svg">Open full SVG<span class="visually-hidden"> for Docker MCP with optional discovery</span></a>
+                        </figcaption>
                     </figure>
                     <div class="description">
                         <h3>Network-Based Discovery</h3>
@@ -239,9 +269,19 @@
                 </header>
                 <article class="diagram-content">
                     <figure class="svg-container">
-                        <object data="MCP-External-resource-non-discoverable.svg" style="width: 100%; aspect-ratio: auto 1080 / 728" type="image/svg+xml" aria-label="Non-discoverable MCP external resources flow diagram">
-                            <img src="MCP-External-resource-non-discoverable.svg" alt="MCP External Resource Non-Discoverable Diagram showing docker MCP servers with external resources but restricted network access" width="800" height="600" loading="lazy">
-                        </object>
+                        <input class="fit" type="checkbox" id="fit-MCP-External-resource-non-discoverable">
+                        <label for="fit-MCP-External-resource-non-discoverable">Fit diagram to screen</label>
+                        <p class="pan-hint">Swipe or use the arrow keys to scroll horizontally.</p>
+                        <div class="diagram-view" tabindex="0" role="region" aria-label="Docker MCP without automatic discovery">
+                            <img src="MCP-External-resource-non-discoverable.svg" width="1080" height="728" alt="Docker MCP without automatic discovery">
+                        </div>
+                        <figcaption>
+                            <details>
+                                <summary>Diagram description</summary>
+                                <p>A local client and a remote agent use Streamable HTTP to reach three Docker servers on ports 3001 to 3003. A remote agent can use an explicitly configured address when ingress permits it. Binding, routing, port publication and ingress policy determine reachability. Docker alone does not isolate the servers. Authorize endpoint access and each operation separately. Servers can call Wiz, SharePoint and GitHub under separate outbound policy. Establish server trust independently. Treat annotations from untrusted servers as untrusted. Check consent and authorize the action, arguments and target.</p>
+                            </details>
+                            <a href="MCP-External-resource-non-discoverable.svg">Open full SVG<span class="visually-hidden"> for Docker MCP without automatic discovery</span></a>
+                        </figcaption>
                     </figure>
                     <div class="description">
                         <h3>Discovery and Network Access</h3>

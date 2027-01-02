@@ -1,7 +1,7 @@
 /* Skip link for accessibility */
 .skip-link {
     position: absolute;
-    top: -40px;
+    top: -100%;
     left: 6px;
     background: var(--pwc-primary-blue);
     color: var(--pwc-white);
@@ -10,7 +10,7 @@
     border-radius: 0 0 4px 4px;
     z-index: 9999;
     font-weight: 600;
-    transition: top 0.3s ease;
+    transition: none;
 }
 
 .skip-link:focus {
@@ -43,7 +43,7 @@
     --pwc-primary-blue: #0066cc;
     --pwc-dark-blue: #004499;
     --pwc-light-blue: #e6f3ff;
-    --pwc-accent-blue: #0099ff;
+    --pwc-accent-blue: #0069b8;
     
     /* PwC Secondary Colors */
     --pwc-gray-dark: #333333;
@@ -85,6 +85,7 @@ body {
     color: var(--pwc-text-primary);
     background: linear-gradient(135deg, var(--pwc-primary-blue) 0%, var(--pwc-dark-blue) 100%);
     min-height: 100vh;
+    overflow-wrap: anywhere;
     margin: 0;
     padding-top: var(--header-height); /* Space for fixed header */
 }
@@ -149,7 +150,7 @@ body {
 
 .nav-header p {
     font-size: 1rem;
-    opacity: 0.9;
+    opacity: 1;
 }
 
 .nav-links {
@@ -240,7 +241,7 @@ body {
 
 .section-header p {
     font-size: 1rem;
-    opacity: 0.9;
+    opacity: 1;
 }
 
 .diagram-content {
@@ -249,18 +250,67 @@ body {
 
 .svg-container {
     width: 100%;
-    overflow-x: auto;
+    container-type: inline-size;
     background: var(--pwc-background);
     border-radius: 8px;
     padding: 20px;
     border: 2px solid var(--pwc-gray-border);
 }
 
-.svg-container svg {
-    max-width: 100%;
-    height: auto;
+.diagram-view {
+    overflow-x: auto;
+}
+
+.diagram-view img {
     display: block;
-    margin: 0 auto;
+    width: 100%;
+    height: auto;
+}
+
+.fit, .fit + label, .pan-hint {
+    display: none;
+}
+
+/* At 57rem the smallest SVG labels are just over 1rem. */
+@container (width < 57rem) {
+    .diagram-view img {
+        min-width: 57rem;
+    }
+
+    .fit, .fit + label {
+        display: inline-block;
+        vertical-align: middle;
+        cursor: pointer;
+    }
+
+    .fit {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .fit + label {
+        padding: 0.6rem 0.4rem;
+    }
+
+    .fit:not(:checked) ~ .pan-hint {
+        display: block;
+        margin-bottom: 0.75rem;
+    }
+
+    .fit:checked ~ .diagram-view img {
+        min-width: 0;
+    }
+}
+
+.svg-container summary, .svg-container a {
+    display: list-item;
+    padding: 0.6rem 0;
+    color: var(--pwc-dark-blue);
+    cursor: pointer;
+}
+
+.svg-container a {
+    display: inline-block;
 }
 
 .description {
@@ -467,7 +517,7 @@ body {
     }
 
     .header p {
-        font-size: 0.7rem;
+        font-size: 0.8rem;
     }
 
     .nav-links {
@@ -489,7 +539,7 @@ body {
     }
 
     .nav-text small {
-        font-size: 0.7rem;
+        font-size: 0.8rem;
     }
 }
 
